@@ -100,3 +100,32 @@ five Do Not Track positives. The runner never reads test.jsonl.
 Each run replaces comparison.md and metrics.json under models/baselines/
 in either synthetic/ or validation/. Confusion matrix rows are actual
 negative/positive and columns are predicted negative/positive.
+
+## Phase 3 BiLSTM
+
+Run `.venv\Scripts\python.exe -m scripts.bilstm` in a fresh workspace
+after Phase 1. The training command protects an existing models/bilstm/config.json.
+It fits a train-only vocabulary, 160-token inputs, trainable 64-dimensional
+embeddings, 32 LSTM units per direction, global max pooling, 20% dropout and
+ten sigmoid outputs. Adam minimizes weighted binary cross-entropy with the
+same training-derived weights as the recurrent baselines. Training uses seed
+42 and batches of 32 for up to 15 epochs with patience 3 on validation loss.
+
+The export under models/bilstm/saved_model includes text vectorization.
+The training script reloads it and compares probabilities and decisions on
+every validation example. The label order and thresholds are in config.json.
+For inference from the repository root use the following Python code.
+
+```python
+from scripts.bilstm import load_predictor, predict
+
+model, config = load_predictor()
+scores = predict(model, ["We store account data for thirty days."])[0]
+labels = [name for name, score, threshold in
+          zip(config["labels"], scores, config["thresholds"]) if score >= threshold]
+```
+
+The separate `--test` mode uses the frozen configuration once and refuses
+to overwrite reports/phase3-test.json. Keep that result out of model selection.
+Run `.venv\Scripts\python.exe -m scripts.compare_models` to regenerate the
+[comparison](reports/phase3.md) from the Phase 2 and Phase 3 reports.

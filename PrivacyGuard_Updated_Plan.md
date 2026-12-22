@@ -464,17 +464,19 @@ comparison table.
 
 ### Phase 3: BiLSTM (Weeks 5--6)
 
--   [ ] Implement Embedding → BiLSTM → pooling → dropout → dense output.
--   [ ] Use ten sigmoid outputs and binary cross-entropy.
--   [ ] Try trainable embeddings.
+-   [x] Implement Embedding → BiLSTM → pooling → dropout → dense output.
+-   [x] Use ten sigmoid outputs and binary cross-entropy.
+-   [x] Try trainable embeddings.
 -   [ ] Test pretrained GloVe embeddings if practical.
--   [ ] Address class imbalance.
--   [ ] Tune category thresholds on validation data only.
--   [ ] Select the model and evaluate on the held-out test set once.
--   [ ] Save the model, tokenizer, label order and thresholds.
+-   [x] Address class imbalance.
+-   [x] Tune category thresholds on validation data only.
+-   [x] Select the model and evaluate on the held-out test set once.
+-   [x] Save the model, tokenizer, label order and thresholds.
 
 **Completion condition:** Model comparison is complete and the selected
 BiLSTM artefacts can be loaded for inference.
+
+[Phase 3 comparison](reports/phase3.md)
 
 ### Phase 4: Backend and risk engine (Weeks 7--8)
 

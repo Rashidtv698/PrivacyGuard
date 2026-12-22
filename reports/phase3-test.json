@@ -1,0 +1,177 @@
+{
+  "macro_f1": 0.6503333483557463,
+  "micro_f1": 0.6960832920178482,
+  "hamming_loss": 0.11631878557874763,
+  "categories": {
+    "First Party Collection/Use": {
+      "precision": 0.6333333333333333,
+      "recall": 0.9134615384615384,
+      "f1": 0.7480314960629921,
+      "support": 208,
+      "threshold": 0.25,
+      "confusion": [
+        [
+          209,
+          110
+        ],
+        [
+          18,
+          190
+        ]
+      ]
+    },
+    "Third Party Sharing/Collection": {
+      "precision": 0.6282722513089005,
+      "recall": 0.75,
+      "f1": 0.6837606837606838,
+      "support": 160,
+      "threshold": 0.45,
+      "confusion": [
+        [
+          296,
+          71
+        ],
+        [
+          40,
+          120
+        ]
+      ]
+    },
+    "User Choice/Control": {
+      "precision": 0.7285714285714285,
+      "recall": 0.5483870967741935,
+      "f1": 0.6257668711656442,
+      "support": 93,
+      "threshold": 0.45,
+      "confusion": [
+        [
+          415,
+          19
+        ],
+        [
+          42,
+          51
+        ]
+      ]
+    },
+    "User Access/Edit/Deletion": {
+      "precision": 0.47058823529411764,
+      "recall": 0.48484848484848486,
+      "f1": 0.47761194029850745,
+      "support": 33,
+      "threshold": 0.55,
+      "confusion": [
+        [
+          476,
+          18
+        ],
+        [
+          17,
+          16
+        ]
+      ]
+    },
+    "Data Retention": {
+      "precision": 0.3333333333333333,
+      "recall": 0.19047619047619047,
+      "f1": 0.24242424242424243,
+      "support": 21,
+      "threshold": 0.6,
+      "confusion": [
+        [
+          498,
+          8
+        ],
+        [
+          17,
+          4
+        ]
+      ]
+    },
+    "Data Security": {
+      "precision": 0.5423728813559322,
+      "recall": 0.6274509803921569,
+      "f1": 0.5818181818181818,
+      "support": 51,
+      "threshold": 0.45,
+      "confusion": [
+        [
+          449,
+          27
+        ],
+        [
+          19,
+          32
+        ]
+      ]
+    },
+    "Policy Change": {
+      "precision": 0.7931034482758621,
+      "recall": 0.6571428571428571,
+      "f1": 0.71875,
+      "support": 35,
+      "threshold": 0.75,
+      "confusion": [
+        [
+          486,
+          6
+        ],
+        [
+          12,
+          23
+        ]
+      ]
+    },
+    "Do Not Track": {
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571,
+      "support": 4,
+      "threshold": 0.5,
+      "confusion": [
+        [
+          523,
+          0
+        ],
+        [
+          1,
+          3
+        ]
+      ]
+    },
+    "International and Specific Audiences": {
+      "precision": 0.7714285714285715,
+      "recall": 0.9642857142857143,
+      "f1": 0.8571428571428571,
+      "support": 56,
+      "threshold": 0.3,
+      "confusion": [
+        [
+          455,
+          16
+        ],
+        [
+          2,
+          54
+        ]
+      ]
+    },
+    "Other": {
+      "precision": 0.6551724137931034,
+      "recall": 0.7769516728624535,
+      "f1": 0.7108843537414966,
+      "support": 269,
+      "threshold": 0.35,
+      "confusion": [
+        [
+          148,
+          110
+        ],
+        [
+          60,
+          209
+        ]
+      ]
+    }
+  }
+}

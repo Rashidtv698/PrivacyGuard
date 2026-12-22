@@ -1,0 +1,420 @@
+{
+  "history": {
+    "loss": [
+      0.6854696869850159,
+      0.6317390203475952,
+      0.590384840965271,
+      0.5347829461097717,
+      0.48157817125320435,
+      0.4323763847351074,
+      0.38486984372138977,
+      0.3528255224227905,
+      0.33660829067230225,
+      0.31365057826042175,
+      0.2974448502063751,
+      0.2761518359184265,
+      0.25296735763549805,
+      0.2482803463935852,
+      0.2303728610277176
+    ],
+    "val_loss": [
+      0.6540472507476807,
+      0.6235173344612122,
+      0.5747202634811401,
+      0.5329493880271912,
+      0.4906619191169739,
+      0.4730648398399353,
+      0.4475318193435669,
+      0.44458362460136414,
+      0.44169822335243225,
+      0.4294704496860504,
+      0.42600002884864807,
+      0.4181866943836212,
+      0.4261815547943115,
+      0.4225757122039795,
+      0.44067803025245667
+    ]
+  },
+  "config": {
+    "labels": [
+      "First Party Collection/Use",
+      "Third Party Sharing/Collection",
+      "User Choice/Control",
+      "User Access/Edit/Deletion",
+      "Data Retention",
+      "Data Security",
+      "Policy Change",
+      "Do Not Track",
+      "International and Specific Audiences",
+      "Other"
+    ],
+    "thresholds": [
+      0.25,
+      0.45,
+      0.45,
+      0.55,
+      0.6,
+      0.45,
+      0.75,
+      0.5,
+      0.3,
+      0.35
+    ],
+    "seed": 42,
+    "best_epoch": 12
+  },
+  "epoch5": {
+    "macro_f1": 0.5896139365462074,
+    "micro_f1": 0.6044642857142857,
+    "hamming_loss": 0.16468401486988848,
+    "categories": {
+      "First Party Collection/Use": {
+        "precision": 0.655688622754491,
+        "recall": 0.8938775510204081,
+        "f1": 0.7564766839378239,
+        "support": 245,
+        "threshold": 0.4,
+        "confusion": [
+          [
+            178,
+            115
+          ],
+          [
+            26,
+            219
+          ]
+        ]
+      },
+      "Third Party Sharing/Collection": {
+        "precision": 0.5735294117647058,
+        "recall": 0.7177914110429447,
+        "f1": 0.6376021798365122,
+        "support": 163,
+        "threshold": 0.55,
+        "confusion": [
+          [
+            288,
+            87
+          ],
+          [
+            46,
+            117
+          ]
+        ]
+      },
+      "User Choice/Control": {
+        "precision": 0.41904761904761906,
+        "recall": 0.5057471264367817,
+        "f1": 0.4583333333333333,
+        "support": 87,
+        "threshold": 0.4,
+        "confusion": [
+          [
+            390,
+            61
+          ],
+          [
+            43,
+            44
+          ]
+        ]
+      },
+      "User Access/Edit/Deletion": {
+        "precision": 0.46938775510204084,
+        "recall": 0.6216216216216216,
+        "f1": 0.5348837209302325,
+        "support": 37,
+        "threshold": 0.35,
+        "confusion": [
+          [
+            475,
+            26
+          ],
+          [
+            14,
+            23
+          ]
+        ]
+      },
+      "Data Retention": {
+        "precision": 0.06060606060606061,
+        "recall": 0.48,
+        "f1": 0.10762331838565023,
+        "support": 25,
+        "threshold": 0.2,
+        "confusion": [
+          [
+            327,
+            186
+          ],
+          [
+            13,
+            12
+          ]
+        ]
+      },
+      "Data Security": {
+        "precision": 0.9259259259259259,
+        "recall": 0.423728813559322,
+        "f1": 0.5813953488372093,
+        "support": 59,
+        "threshold": 0.55,
+        "confusion": [
+          [
+            477,
+            2
+          ],
+          [
+            34,
+            25
+          ]
+        ]
+      },
+      "Policy Change": {
+        "precision": 0.8947368421052632,
+        "recall": 0.6538461538461539,
+        "f1": 0.7555555555555555,
+        "support": 26,
+        "threshold": 0.65,
+        "confusion": [
+          [
+            510,
+            2
+          ],
+          [
+            9,
+            17
+          ]
+        ]
+      },
+      "Do Not Track": {
+        "precision": 0.6666666666666666,
+        "recall": 0.8,
+        "f1": 0.7272727272727273,
+        "support": 5,
+        "threshold": 0.35,
+        "confusion": [
+          [
+            531,
+            2
+          ],
+          [
+            1,
+            4
+          ]
+        ]
+      },
+      "International and Specific Audiences": {
+        "precision": 0.9,
+        "recall": 0.54,
+        "f1": 0.675,
+        "support": 50,
+        "threshold": 0.7,
+        "confusion": [
+          [
+            485,
+            3
+          ],
+          [
+            23,
+            27
+          ]
+        ]
+      },
+      "Other": {
+        "precision": 0.5727272727272728,
+        "recall": 0.7842323651452282,
+        "f1": 0.6619964973730298,
+        "support": 241,
+        "threshold": 0.35,
+        "confusion": [
+          [
+            156,
+            141
+          ],
+          [
+            52,
+            189
+          ]
+        ]
+      }
+    }
+  },
+  "validation": {
+    "macro_f1": 0.6720972307565145,
+    "micro_f1": 0.6848249027237354,
+    "hamming_loss": 0.1204460966542751,
+    "categories": {
+      "First Party Collection/Use": {
+        "precision": 0.6905537459283387,
+        "recall": 0.8653061224489796,
+        "f1": 0.7681159420289855,
+        "support": 245,
+        "threshold": 0.25,
+        "confusion": [
+          [
+            198,
+            95
+          ],
+          [
+            33,
+            212
+          ]
+        ]
+      },
+      "Third Party Sharing/Collection": {
+        "precision": 0.6256684491978609,
+        "recall": 0.7177914110429447,
+        "f1": 0.6685714285714286,
+        "support": 163,
+        "threshold": 0.45,
+        "confusion": [
+          [
+            305,
+            70
+          ],
+          [
+            46,
+            117
+          ]
+        ]
+      },
+      "User Choice/Control": {
+        "precision": 0.48863636363636365,
+        "recall": 0.4942528735632184,
+        "f1": 0.49142857142857144,
+        "support": 87,
+        "threshold": 0.45,
+        "confusion": [
+          [
+            406,
+            45
+          ],
+          [
+            44,
+            43
+          ]
+        ]
+      },
+      "User Access/Edit/Deletion": {
+        "precision": 0.6190476190476191,
+        "recall": 0.7027027027027027,
+        "f1": 0.6582278481012658,
+        "support": 37,
+        "threshold": 0.55,
+        "confusion": [
+          [
+            485,
+            16
+          ],
+          [
+            11,
+            26
+          ]
+        ]
+      },
+      "Data Retention": {
+        "precision": 0.4,
+        "recall": 0.24,
+        "f1": 0.3,
+        "support": 25,
+        "threshold": 0.6,
+        "confusion": [
+          [
+            504,
+            9
+          ],
+          [
+            19,
+            6
+          ]
+        ]
+      },
+      "Data Security": {
+        "precision": 0.603448275862069,
+        "recall": 0.5932203389830508,
+        "f1": 0.5982905982905983,
+        "support": 59,
+        "threshold": 0.45,
+        "confusion": [
+          [
+            456,
+            23
+          ],
+          [
+            24,
+            35
+          ]
+        ]
+      },
+      "Policy Change": {
+        "precision": 0.7916666666666666,
+        "recall": 0.7307692307692307,
+        "f1": 0.76,
+        "support": 26,
+        "threshold": 0.75,
+        "confusion": [
+          [
+            507,
+            5
+          ],
+          [
+            7,
+            19
+          ]
+        ]
+      },
+      "Do Not Track": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 5,
+        "threshold": 0.5,
+        "confusion": [
+          [
+            533,
+            0
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "International and Specific Audiences": {
+        "precision": 0.8085106382978723,
+        "recall": 0.76,
+        "f1": 0.7835051546391752,
+        "support": 50,
+        "threshold": 0.3,
+        "confusion": [
+          [
+            479,
+            9
+          ],
+          [
+            12,
+            38
+          ]
+        ]
+      },
+      "Other": {
+        "precision": 0.5884057971014492,
+        "recall": 0.8423236514522822,
+        "f1": 0.6928327645051194,
+        "support": 241,
+        "threshold": 0.35,
+        "confusion": [
+          [
+            155,
+            142
+          ],
+          [
+            38,
+            203
+          ]
+        ]
+      }
+    }
+  }
+}

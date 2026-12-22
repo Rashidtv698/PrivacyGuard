@@ -81,3 +81,22 @@ and the derivative. The SafeAgree card and repository metadata declare no
 separate license. Matching hashes verify provenance only. Confirm permissions
 for the processed annotations and summaries with the maintainer and original
 publisher before academic use or redistribution. Keep data local.
+
+## Phase 2 baselines
+
+Run `.venv\Scripts\python.exe -m scripts.baselines` from the project root
+for a synthetic smoke test. Its scores only check that training and reporting
+work. After resolving the derivative permissions, use
+`.venv\Scripts\python.exe -m scripts.baselines --processed --epochs 5`
+for Phase 1 train and validation data.
+
+The runner fits TF-IDF with balanced one-vs-rest logistic regression,
+a SimpleRNN and an LSTM. Neural models use training-only square-root
+positive weights and a 160-token limit for processed data. Validation F1
+selects each category threshold from 0.05 through 0.95 in steps of 0.05.
+Scores on these same validation rows can be optimistic, especially with
+five Do Not Track positives. The runner never reads test.jsonl.
+
+Each run replaces comparison.md and metrics.json under models/baselines/
+in either synthetic/ or validation/. Confusion matrix rows are actual
+negative/positive and columns are predicted negative/positive.

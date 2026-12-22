@@ -450,15 +450,17 @@ files with no policy overlap.
 
 ### Phase 2: Baseline models (Week 4)
 
--   [ ] Train TF-IDF + One-vs-Rest Logistic Regression.
--   [ ] Train a simple RNN.
--   [ ] Train an LSTM.
--   [ ] Implement a shared evaluation script.
--   [ ] Record macro-F1, per-class F1 and per-category confusion
+-   [x] Train TF-IDF + One-vs-Rest Logistic Regression.
+-   [x] Train a simple RNN.
+-   [x] Train an LSTM.
+-   [x] Implement a shared evaluation script.
+-   [x] Record macro-F1, per-class F1 and per-category confusion
     matrices.
 
 **Completion condition:** Baseline results are available in one
 comparison table.
+
+[Validation comparison](reports/phase2.md)
 
 ### Phase 3: BiLSTM (Weeks 5--6)
 

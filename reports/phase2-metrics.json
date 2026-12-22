@@ -1,0 +1,538 @@
+{
+  "mode": "validation",
+  "seed": 42,
+  "epochs": 5,
+  "results": {
+    "logistic": {
+      "macro_f1": 0.7401926286173065,
+      "micro_f1": 0.7524324324324324,
+      "hamming_loss": 0.08513011152416357,
+      "categories": {
+        "First Party Collection/Use": {
+          "precision": 0.8114754098360656,
+          "recall": 0.8081632653061225,
+          "f1": 0.8098159509202454,
+          "support": 245,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              247,
+              46
+            ],
+            [
+              47,
+              198
+            ]
+          ]
+        },
+        "Third Party Sharing/Collection": {
+          "precision": 0.7282608695652174,
+          "recall": 0.8220858895705522,
+          "f1": 0.7723342939481268,
+          "support": 163,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              325,
+              50
+            ],
+            [
+              29,
+              134
+            ]
+          ]
+        },
+        "User Choice/Control": {
+          "precision": 0.5420560747663551,
+          "recall": 0.6666666666666666,
+          "f1": 0.5979381443298969,
+          "support": 87,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              402,
+              49
+            ],
+            [
+              29,
+              58
+            ]
+          ]
+        },
+        "User Access/Edit/Deletion": {
+          "precision": 0.7631578947368421,
+          "recall": 0.7837837837837838,
+          "f1": 0.7733333333333333,
+          "support": 37,
+          "threshold": 0.55,
+          "confusion": [
+            [
+              492,
+              9
+            ],
+            [
+              8,
+              29
+            ]
+          ]
+        },
+        "Data Retention": {
+          "precision": 0.47058823529411764,
+          "recall": 0.32,
+          "f1": 0.38095238095238093,
+          "support": 25,
+          "threshold": 0.45,
+          "confusion": [
+            [
+              504,
+              9
+            ],
+            [
+              17,
+              8
+            ]
+          ]
+        },
+        "Data Security": {
+          "precision": 0.8,
+          "recall": 0.6101694915254238,
+          "f1": 0.6923076923076923,
+          "support": 59,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              470,
+              9
+            ],
+            [
+              23,
+              36
+            ]
+          ]
+        },
+        "Policy Change": {
+          "precision": 0.7407407407407407,
+          "recall": 0.7692307692307693,
+          "f1": 0.7547169811320755,
+          "support": 26,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              505,
+              7
+            ],
+            [
+              6,
+              20
+            ]
+          ]
+        },
+        "Do Not Track": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              533,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ]
+        },
+        "International and Specific Audiences": {
+          "precision": 0.9111111111111111,
+          "recall": 0.82,
+          "f1": 0.8631578947368421,
+          "support": 50,
+          "threshold": 0.35,
+          "confusion": [
+            [
+              484,
+              4
+            ],
+            [
+              9,
+              41
+            ]
+          ]
+        },
+        "Other": {
+          "precision": 0.835,
+          "recall": 0.6929460580912863,
+          "f1": 0.7573696145124716,
+          "support": 241,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              264,
+              33
+            ],
+            [
+              74,
+              167
+            ]
+          ]
+        }
+      }
+    },
+    "rnn": {
+      "macro_f1": 0.41911615159329385,
+      "micro_f1": 0.41565069464133825,
+      "hamming_loss": 0.3830855018587361,
+      "categories": {
+        "First Party Collection/Use": {
+          "precision": 0.5344827586206896,
+          "recall": 0.8857142857142857,
+          "f1": 0.6666666666666666,
+          "support": 245,
+          "threshold": 0.4,
+          "confusion": [
+            [
+              104,
+              189
+            ],
+            [
+              28,
+              217
+            ]
+          ]
+        },
+        "Third Party Sharing/Collection": {
+          "precision": 0.31905781584582443,
+          "recall": 0.9141104294478528,
+          "f1": 0.473015873015873,
+          "support": 163,
+          "threshold": 0.3,
+          "confusion": [
+            [
+              57,
+              318
+            ],
+            [
+              14,
+              149
+            ]
+          ]
+        },
+        "User Choice/Control": {
+          "precision": 0.16322701688555347,
+          "recall": 1.0,
+          "f1": 0.2806451612903226,
+          "support": 87,
+          "threshold": 0.1,
+          "confusion": [
+            [
+              5,
+              446
+            ],
+            [
+              0,
+              87
+            ]
+          ]
+        },
+        "User Access/Edit/Deletion": {
+          "precision": 0.08677685950413223,
+          "recall": 0.5675675675675675,
+          "f1": 0.15053763440860216,
+          "support": 37,
+          "threshold": 0.2,
+          "confusion": [
+            [
+              280,
+              221
+            ],
+            [
+              16,
+              21
+            ]
+          ]
+        },
+        "Data Retention": {
+          "precision": 0.08290155440414508,
+          "recall": 0.64,
+          "f1": 0.14678899082568808,
+          "support": 25,
+          "threshold": 0.2,
+          "confusion": [
+            [
+              336,
+              177
+            ],
+            [
+              9,
+              16
+            ]
+          ]
+        },
+        "Data Security": {
+          "precision": 0.11617312072892938,
+          "recall": 0.864406779661017,
+          "f1": 0.20481927710843373,
+          "support": 59,
+          "threshold": 0.15,
+          "confusion": [
+            [
+              91,
+              388
+            ],
+            [
+              8,
+              51
+            ]
+          ]
+        },
+        "Policy Change": {
+          "precision": 0.5384615384615384,
+          "recall": 0.2692307692307692,
+          "f1": 0.358974358974359,
+          "support": 26,
+          "threshold": 0.4,
+          "confusion": [
+            [
+              506,
+              6
+            ],
+            [
+              19,
+              7
+            ]
+          ]
+        },
+        "Do Not Track": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5,
+          "threshold": 0.55,
+          "confusion": [
+            [
+              533,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "International and Specific Audiences": {
+          "precision": 0.5581395348837209,
+          "recall": 0.48,
+          "f1": 0.5161290322580645,
+          "support": 50,
+          "threshold": 0.7,
+          "confusion": [
+            [
+              469,
+              19
+            ],
+            [
+              26,
+              24
+            ]
+          ]
+        },
+        "Other": {
+          "precision": 0.632,
+          "recall": 0.6556016597510373,
+          "f1": 0.6435845213849287,
+          "support": 241,
+          "threshold": 0.4,
+          "confusion": [
+            [
+              205,
+              92
+            ],
+            [
+              83,
+              158
+            ]
+          ]
+        }
+      }
+    },
+    "lstm": {
+      "macro_f1": 0.5100135536355715,
+      "micro_f1": 0.5522388059701493,
+      "hamming_loss": 0.21189591078066913,
+      "categories": {
+        "First Party Collection/Use": {
+          "precision": 0.6843971631205674,
+          "recall": 0.7877551020408163,
+          "f1": 0.7324478178368121,
+          "support": 245,
+          "threshold": 0.55,
+          "confusion": [
+            [
+              204,
+              89
+            ],
+            [
+              52,
+              193
+            ]
+          ]
+        },
+        "Third Party Sharing/Collection": {
+          "precision": 0.3739612188365651,
+          "recall": 0.8282208588957055,
+          "f1": 0.5152671755725191,
+          "support": 163,
+          "threshold": 0.45,
+          "confusion": [
+            [
+              149,
+              226
+            ],
+            [
+              28,
+              135
+            ]
+          ]
+        },
+        "User Choice/Control": {
+          "precision": 0.25416666666666665,
+          "recall": 0.7011494252873564,
+          "f1": 0.3730886850152905,
+          "support": 87,
+          "threshold": 0.3,
+          "confusion": [
+            [
+              272,
+              179
+            ],
+            [
+              26,
+              61
+            ]
+          ]
+        },
+        "User Access/Edit/Deletion": {
+          "precision": 0.2545454545454545,
+          "recall": 0.7567567567567568,
+          "f1": 0.38095238095238093,
+          "support": 37,
+          "threshold": 0.2,
+          "confusion": [
+            [
+              419,
+              82
+            ],
+            [
+              9,
+              28
+            ]
+          ]
+        },
+        "Data Retention": {
+          "precision": 0.08860759493670886,
+          "recall": 0.28,
+          "f1": 0.1346153846153846,
+          "support": 25,
+          "threshold": 0.3,
+          "confusion": [
+            [
+              441,
+              72
+            ],
+            [
+              18,
+              7
+            ]
+          ]
+        },
+        "Data Security": {
+          "precision": 0.3835616438356164,
+          "recall": 0.4745762711864407,
+          "f1": 0.42424242424242425,
+          "support": 59,
+          "threshold": 0.35,
+          "confusion": [
+            [
+              434,
+              45
+            ],
+            [
+              31,
+              28
+            ]
+          ]
+        },
+        "Policy Change": {
+          "precision": 0.6190476190476191,
+          "recall": 0.5,
+          "f1": 0.5531914893617021,
+          "support": 26,
+          "threshold": 0.45,
+          "confusion": [
+            [
+              504,
+              8
+            ],
+            [
+              13,
+              13
+            ]
+          ]
+        },
+        "Do Not Track": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1": 0.75,
+          "support": 5,
+          "threshold": 0.5,
+          "confusion": [
+            [
+              533,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        "International and Specific Audiences": {
+          "precision": 0.6086956521739131,
+          "recall": 0.56,
+          "f1": 0.5833333333333334,
+          "support": 50,
+          "threshold": 0.65,
+          "confusion": [
+            [
+              470,
+              18
+            ],
+            [
+              22,
+              28
+            ]
+          ]
+        },
+        "Other": {
+          "precision": 0.5267175572519084,
+          "recall": 0.8589211618257261,
+          "f1": 0.6529968454258676,
+          "support": 241,
+          "threshold": 0.35,
+          "confusion": [
+            [
+              111,
+              186
+            ],
+            [
+              34,
+              207
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

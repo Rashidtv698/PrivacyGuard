@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.sqlite*
+node_modules/
+dist/
+data/raw/*
+data/processed/*
+models/*
+!.gitkeep

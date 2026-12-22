@@ -467,7 +467,7 @@ comparison table.
 -   [x] Implement Embedding → BiLSTM → pooling → dropout → dense output.
 -   [x] Use ten sigmoid outputs and binary cross-entropy.
 -   [x] Try trainable embeddings.
--   [ ] Test pretrained GloVe embeddings if practical.
+-   [x] Test pretrained GloVe embeddings in Phase 3.1.
 -   [x] Address class imbalance.
 -   [x] Tune category thresholds on validation data only.
 -   [x] Select the model and evaluate on the held-out test set once.
@@ -477,6 +477,14 @@ comparison table.
 BiLSTM artefacts can be loaded for inference.
 
 [Phase 3 comparison](reports/phase3.md)
+
+### Phase 3.1: BiLSTM optimization
+
+-   [x] Compare pretrained GloVe, attention and their combination.
+-   [x] Compare fixed 50/50 logistic regression and BiLSTM ensembles.
+-   [x] Report validation results without revisiting the held-out test set.
+
+[Phase 3.1 comparison](reports/phase31.md)
 
 ### Phase 4: Backend and risk engine (Weeks 7--8)
 

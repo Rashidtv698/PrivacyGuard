@@ -129,3 +129,31 @@ The separate `--test` mode uses the frozen configuration once and refuses
 to overwrite reports/phase3-test.json. Keep that result out of model selection.
 Run `.venv\Scripts\python.exe -m scripts.compare_models` to regenerate the
 [comparison](reports/phase3.md) from the Phase 2 and Phase 3 reports.
+
+## Phase 3.1 experiments
+
+The [comparison](reports/phase31.md) uses only training and validation.
+Keep the original Phase 3 export in models/bilstm. For a fresh run, download
+[GloVe Wiki Gigaword 50d](https://github.com/piskvorky/gensim-data/releases/download/glove-wiki-gigaword-50/glove-wiki-gigaword-50.gz)
+to data/raw/glove-wiki-gigaword-50.gz. Keep the file compressed.
+The loader checks its SHA-256 and initializes unmatched training words
+randomly. All vectors remain trainable. Run these commands from the root.
+
+```powershell
+.venv\Scripts\python.exe -m scripts.optimize attention
+$env:TF_NUM_INTRAOP_THREADS='3'
+$env:TF_NUM_INTEROP_THREADS='2'
+.venv\Scripts\python.exe -m scripts.optimize glove glove_attention
+.venv\Scripts\python.exe -m scripts.ensembles
+```
+
+These commands replace the Phase 3.1 exports in models/phase31.
+Each variant uses the Phase 3 training budget and loss. The attention
+variants learn one score per token and use a masked softmax to add a
+weighted sequence summary alongside max pooling. The ensemble script
+rebuilds logistic regression, verifies its validation metrics, then
+averages its probabilities with each BiLSTM at equal weights. It tunes
+each blend's thresholds separately. Run inference on trusted local exports
+with `scripts.ensembles.classify("glove_attention", ["We share data with advertisers."])`
+after importing scripts.ensembles. The other supported names are bilstm,
+attention and glove. Each selects the neural half of the blend.

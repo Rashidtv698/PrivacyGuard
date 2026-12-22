@@ -435,15 +435,15 @@ accessible.
 
 ### Phase 1: Data preparation (Weeks 2--3)
 
--   [ ] Join annotation files with policy segments.
--   [ ] Choose and document an annotator-disagreement consolidation
-    rule.
--   [ ] Prepare the ten-category multi-label targets.
--   [ ] Clean text and normalise whitespace.
--   [ ] Split by policy into train, validation and test sets.
--   [ ] Check policy IDs do not overlap between splits.
--   [ ] Plot category counts and clause-length distributions.
--   [ ] Document missing and rare categories.
+-   [x] Use the prejoined SafeAgree segments and categories.
+-   [ ] Verify upstream consolidation if original votes become available.
+    See README.md for the 114-policy coverage and licensing limitations.
+-   [x] Prepare the ten-category multi-label targets.
+-   [x] Clean text and normalise whitespace.
+-   [x] Split by policy into train, validation and test sets.
+-   [x] Check policy IDs do not overlap between splits.
+-   [x] Plot category counts and clause-length distributions.
+-   [x] Document missing and rare categories.
 
 **Completion condition:** Reproducible `train`, `validation` and `test`
 files with no policy overlap.

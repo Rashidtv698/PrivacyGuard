@@ -28,3 +28,56 @@ checks that the sanitized policies and annotation CSVs have 115 matching
 policy IDs. It does not train a model or modify the archive.
 
 See the [build plan](PrivacyGuard_Updated_Plan.md) for the next milestones.
+
+## Phase 1 preparation
+
+The local input is the [SafeAgree derivative](https://huggingface.co/datasets/exiort/SafeAgree-OPP115/tree/266976ab43363a2db8be43680440c6c81ff191c7/data).
+All three local SHA-256 hashes matched this revision. Place its three Parquet
+files in data/raw, then run the following before the corpus integration test.
+
+```powershell
+.venv\Scripts\python.exe scripts/prepare_data.py
+.venv\Scripts\python.exe -m pytest -q
+```
+
+The original ZIP check above applies only to the official archive.
+Generated files stay under data/processed. merged.jsonl preserves each
+policy/segment key with whitespace-normalized text and a binary label vector.
+The three split files have the same format. manifest.json records label order,
+hashes, split counts and training weights. counts.txt plots label and length counts.
+
+| Split | Policies | Segments | Do Not Track |
+|---|---:|---:|---:|
+| Train | 80 | 2702 | 23 |
+| Validation | 17 | 538 | 5 |
+| Test | 17 | 527 | 4 |
+
+The supplied training set included every validation and test policy.
+We discard those assignments. Seed 42 generates candidate partitions of
+whole policies grouped by shared case-folded, whitespace-normalized text.
+We select for coverage and approximate 70/15/15 shares of segments and
+each label. Near-duplicates and related websites may still span splits.
+Fit vocabulary and models on train only. Tune thresholds on validation only.
+
+The derivative supplies prejoined categories. We retain every category key,
+mapping "User Access, Edit and Deletion" to "User Access/Edit/Deletion".
+Individual annotator votes are unavailable, so agreement and the upstream
+consolidation rule cannot be verified. Only 114 distinct IDs appear versus
+115 expected. The missing identity and reason are unknown without an
+original roster. Do not claim full OPP-115 coverage.
+
+For future weighted binary cross-entropy, positive weights are the square root
+of training negatives divided by positives per label, damping extreme ratios.
+Do Not Track receives about 10.79 times the positive loss weight of a unit
+weight. No model has been trained. With four test positives, one prediction
+changes recall by 25 percentage points. Report support alongside metrics.
+
+### Academic use pending clarification
+
+The [original publisher](https://www.usableprivacy.org/data) limits use to
+research, teaching and scholarship under noncommercial terms. Cite Wilson
+et al. (2016), [The Creation and Analysis of a Website Privacy Policy Corpus](https://aclanthology.org/P16-1126/),
+and the derivative. The SafeAgree card and repository metadata declare no
+separate license. Matching hashes verify provenance only. Confirm permissions
+for the processed annotations and summaries with the maintainer and original
+publisher before academic use or redistribution. Keep data local.

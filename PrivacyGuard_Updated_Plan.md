@@ -486,6 +486,15 @@ BiLSTM artefacts can be loaded for inference.
 
 [Phase 3.1 comparison](reports/phase31.md)
 
+### Phase 3.2: Linear model optimization
+
+-   [x] Compare 18 TF-IDF and classifier settings in five policy-level folds.
+-   [x] Fit logistic regression and Linear SVM on word and character features.
+-   [x] Learn category thresholds from out-of-fold training margins.
+-   [x] Verify saved pipelines on validation and preserve the test set.
+
+[Cross-validation and validation comparison](reports/phase32.md)
+
 ### Phase 4: Backend and risk engine (Weeks 7--8)
 
 -   [ ] Implement text, PDF and URL extraction.

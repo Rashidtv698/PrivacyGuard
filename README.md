@@ -157,3 +157,28 @@ each blend's thresholds separately. Run inference on trusted local exports
 with `scripts.ensembles.classify("glove_attention", ["We share data with advertisers."])`
 after importing scripts.ensembles. The other supported names are bilstm,
 attention and glove. Each selects the neural half of the blend.
+
+## Phase 3.2 linear model search
+
+Run the following commands from the root with Phase 1 outputs present.
+
+```powershell
+.venv\Scripts\python.exe -m scripts.linear_cv
+.venv\Scripts\python.exe -m scripts.report_linear
+```
+
+The script assigns the 80 training policies to five folds with seed 42.
+Policies sharing identical case-folded, whitespace-normalized clauses stay
+together. The assignment balances segment and label counts across candidate
+partitions without using model scores. All candidates share the assignment.
+TF-IDF vocabulary, document frequencies and class weights are learned inside
+each training fold. Each one-vs-rest classifier uses balanced class weights.
+The grid compares C of 0.25, 1 and 4 and three feature sets. Hybrid character
+features use min_df 3 and a 30,000-feature cap. All TF-IDF uses sublinear TF.
+
+See [results](reports/phase32.md) and [fold assignments and metrics](reports/phase32.json).
+The original logistic configuration and the highest mean Macro-F1 model
+from each family are refit and saved under models/phase32. Each local joblib
+bundle contains model, labels and thresholds. Only load trusted bundles.
+Use model.decision_function on a list of clauses and compare each margin
+with its stored threshold. These margins are not calibrated probabilities.

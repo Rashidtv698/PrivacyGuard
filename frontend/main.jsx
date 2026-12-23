@@ -1,3 +1,4 @@
+import Compare from "./Compare.jsx";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -97,6 +98,7 @@ function Input({ open }) {
     setError(message);
     setPdf(message ? null : file);
   }
+
   async function submit(e) {
     e.preventDefault();
     setError("");
@@ -122,7 +124,8 @@ function Input({ open }) {
     }
     setBusy(true);
     try {
-      const result = await api("/analyze/" + mode + "?save=" + save, options);
+      const query = new URLSearchParams({ save: String(save) });
+      const result = await api("/analyze/" + mode + "?" + query, options);
       setSave(false);
       open(result);
     } catch (err) {
@@ -375,7 +378,7 @@ function Results({ item, back }) {
         </button>
       </div>
       <p>
-        {sources[item.source]} · {fmt(item.created)} · {item.clauses.length}{" "}
+        {item.website_name || (item.source === "url" ? "Website name unavailable" : sources[item.source])} · {fmt(item.created)} · {item.clauses.length}{" "}
         clauses · {item.id ? "Saved" : "Unsaved"}
       </p>
       <div className="grid">
@@ -508,7 +511,7 @@ function Saved({ open, start }) {
           <article key={item.id} className="row history">
             <button onClick={() => action(item)}>
               <FileText />
-              {sources[item.source]} · {fmt(item.created)}
+              {item.website_name || (item.source === "url" ? "Website name unavailable" : sources[item.source])} · {fmt(item.created)}
               <ChevronRight />
             </button>
             <button
@@ -551,6 +554,7 @@ function App() {
             {[
               [ScanText, "Analyzer"],
               [History, "History"],
+              [ClipboardList, "Compare"],
             ].map(([Icon, name]) => (
               <button
                 key={name}
@@ -585,6 +589,7 @@ function App() {
             />
           )
         )}
+        {page === "Compare" && <Compare api={api} formatDate={fmt} sources={sources} start={() => go("Analyzer")} />}
       </main>
       <dialog ref={dialog}>
         <div className="row">

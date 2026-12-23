@@ -249,3 +249,14 @@ filter clauses. Download JSON works without saving. Save to history is
 off by default and resets after each successful submission. History lets
 you reopen or delete saved records. URL analysis contacts the target site.
 BiLSTM comparison remains available via the FastAPI academic option.
+
+## Phase 6 policy comparison
+
+Save both versions with **Save to history**, then open **Compare** and
+select the earlier and later analyses. The view shows clause changes
+side by side and counts new and cleared review prompts.
+
+The API pairs exact normalized text first, then matches remaining clauses
+one-to-one using character TF-IDF cosine similarity at 0.55. This initial
+cutoff was checked on a small known-edit fixture. Major rewrites, split
+paragraphs and merged paragraphs may appear as removals and additions.

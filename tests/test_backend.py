@@ -30,14 +30,17 @@ def test_history_and_rules(client):
     assert unsaved["model"] == "LR-hybrid-1" and unsaved["id"] is None
     assert "bilstm_categories" not in unsaved["clauses"][0]
     assert not history.DB.exists()
-    first = post(TEXT, "?save=true")
+    first = post(TEXT, "?save=true&website_name=Example")
+    assert client.get("/analyses").json()[0]["website_name"] == "Example"
     findings = {f["id"]: f for f in first["findings"]}
     assert findings["sharing"]["evidence"] == [{"clause_id": 1, "text": TEXT}]
     assert findings["retention"]["evidence"] == []
     second = post(TEXT+"\nWe retain your information for 30 days.", "?save=true")
     assert len(client.get("/analyses").json()) == 2
     diff = client.post("/compare", json={"before":first["id"], "after":second["id"]})
+    assert diff.status_code == 200
     assert "retention" in diff.json()["removed_rules"]
+    assert [c["kind"] for c in diff.json()["clause_changes"]] == ["unchanged", "added"]
     path = "/analyses/"+first["id"]
     assert client.get(path).json() == client.get(path+"/report").json() == first
     assert client.delete(path).status_code == 204
@@ -88,10 +91,12 @@ def test_web_and_redirect(client, monkeypatch):
     res = pool.return_value.urlopen.return_value
     res.status = 200
     res.headers = {"Content-Type":"text/html"}
-    res.stream.return_value = [f"<main><p>{TEXT}</p><script>hidden</script></main>".encode()]
+    res.stream.return_value = [f"<meta property='og:site_name' content='Example Site'><main><p>{TEXT}</p><script>hidden</script></main>".encode()]
     def request():
         return client.post("/analyze/url", json={"url":"https://example.org/privacy"})
-    assert request().json()["clauses"][0]["text"] == TEXT
+    result = request().json()
+    assert result["clauses"][0]["text"] == TEXT
+    assert result["website_name"] == "Example Site"
     pool.assert_called_with("8.8.8.8", server_hostname="example.org", assert_hostname="example.org")
     res.status = 302
     res.headers = {"Location":"https://private.example/"}
@@ -114,3 +119,10 @@ def test_academic_comparison(client):
     assert isinstance(result["clauses"][0]["bilstm_categories"], list)
     assert result["category_counts"] == regular["category_counts"]
     assert result["findings"] == regular["findings"]
+
+@real
+def test_inferred_policy_name(client):
+    result = client.post("/analyze/text?save=true",
+                         json={"text": "Example Co Privacy Policy\n" + TEXT}).json()
+    assert result["website_name"] == "Example Co"
+    assert client.get("/analyses").json()[0]["website_name"] == "Example Co"

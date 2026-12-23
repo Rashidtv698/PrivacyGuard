@@ -1,13 +1,15 @@
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from fastapi import FastAPI, HTTPException, Request, Response, UploadFile
+from fastapi import Query, FastAPI, HTTPException, Request, Response, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from . import history
 from .analysis import PRIMARY, analyze
+from .comparison import compare_clauses
 from .extract import PDF_LIMIT, pdf_text, url_text
+from .website import infer_website_name
 
 app = FastAPI(title="PrivacyGuard", version="0.4")
 
@@ -37,28 +39,35 @@ class Versions(BaseModel):
     after: str
 
 
-def process(source, text, save, academic):
+def process(source, text, save, academic, website_name=None):
     result = analyze(text, academic)
     result.update(source=source, created=datetime.now(timezone.utc).isoformat(),
                   id=str(uuid4()) if save else None)
+    name = (website_name or "").strip() or infer_website_name(text)
+    if name:
+        result["website_name"] = name
     if save:
         history.store(result)
     return result
 
 
 @app.post("/analyze/text")
-def text(payload: TextInput, save: bool = False, academic: bool = False):
-    return process("text", payload.text, save, academic)
+def text(payload: TextInput, save: bool = False, academic: bool = False,
+         website_name: str | None = Query(default=None, max_length=120)):
+    return process("text", payload.text, save, academic, website_name)
 
 
 @app.post("/analyze/pdf")
-def pdf(file: UploadFile, save: bool = False, academic: bool = False):
-    return process("pdf", pdf_text(file.file.read(PDF_LIMIT + 1)), save, academic)
+def pdf(file: UploadFile, save: bool = False, academic: bool = False,
+         website_name: str | None = Query(default=None, max_length=120)):
+    return process("pdf", pdf_text(file.file.read(PDF_LIMIT + 1)), save, academic, website_name)
 
 
 @app.post("/analyze/url")
-def web(payload: WebInput, save: bool = False, academic: bool = False):
-    return process("url", url_text(payload.url), save, academic)
+def web(payload: WebInput, save: bool = False, academic: bool = False,
+         website_name: str | None = Query(default=None, max_length=120)):
+    text, site_name = url_text(payload.url)
+    return process("url", text, save, academic, (website_name or "").strip() or site_name)
 
 
 @app.get("/analyses")
@@ -91,5 +100,6 @@ def compare(pair: Versions):
     old, new = ({r["id"] for r in item["findings"]} for item in (before, after))
     return {"model": before["model"], "added_rules": sorted(new-old),
             "removed_rules": sorted(old-new),
+            "clause_changes": compare_clauses(before["clauses"], after["clauses"]),
             "category_count_change": {k: v-before["category_counts"][k]
                                       for k, v in after["category_counts"].items()}}

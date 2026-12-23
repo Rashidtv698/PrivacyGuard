@@ -102,7 +102,7 @@ def url_text(url):
                 finally:
                     res.close()
             if mime == "text/plain":
-                return data.decode("utf8", errors="replace")
+                return data.decode("utf8", errors="replace"), host.removeprefix("www.")
             soup = BeautifulSoup(bytes(data), "html.parser")
             for elem in soup.select("script,style,noscript,nav,footer,header,svg,form"):
                 elem.decompose()
@@ -110,7 +110,9 @@ def url_text(url):
             for elem in main.select("p,li,div,br,h1,h2,h3,tr"):
                 elem.insert_before("\n")
                 elem.insert_after("\n")
-            return main.get_text(" ")
+            site = soup.find("meta", attrs={"property": "og:site_name"})
+            published_name = str(site.get("content", "")).strip() if site else ""
+            return main.get_text(" "), published_name[:120] or host.removeprefix("www.")
         raise HTTPException(422, "Too many redirects.")
     except ValueError as exc:
         raise HTTPException(422, "Use a public HTTP or HTTPS URL on its default port.") from exc

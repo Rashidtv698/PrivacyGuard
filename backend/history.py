@@ -6,6 +6,7 @@ from contextlib import contextmanager
 from fastapi import HTTPException
 
 from .analysis import ROOT
+from .website import infer_website_name
 
 DB = ROOT / "data" / "history.sqlite3"
 
@@ -40,9 +41,23 @@ def store(result):
                            [(meta["id"], i, json.dumps(row)) for i, row in enumerate(result[table])])
 
 
+def add_inferred_name(result, clauses):
+    if not result.get("website_name"):
+        name = infer_website_name("\n".join(c["text"] for c in clauses))
+        if name:
+            result["website_name"] = name
+
+
 def history():
     with connect() as db:
-        return [json.loads(row[0]) for row in db.execute("SELECT meta FROM analyses ORDER BY created DESC")]
+        results = [json.loads(row[0]) for row in db.execute(
+            "SELECT meta FROM analyses ORDER BY created DESC")]
+        for item in results:
+            if not item.get("website_name"):
+                clauses = db.execute("SELECT item FROM clauses WHERE parent=? ORDER BY position",
+                                     (item["id"],))
+                add_inferred_name(item, (json.loads(row[0]) for row in clauses))
+        return results
 
 
 def get(key):
@@ -54,6 +69,7 @@ def get(key):
         for table in ("clauses", "findings"):
             result[table] = [json.loads(item[0]) for item in db.execute(
                 f"SELECT item FROM {table} WHERE parent=? ORDER BY position", (key,))]
+        add_inferred_name(result, result['clauses'])
         return result
 
 

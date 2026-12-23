@@ -512,13 +512,13 @@ error.
 
 ### Phase 5: Frontend (Weeks 9--10)
 
--   [ ] Build policy input page.
--   [ ] Build results page with findings first.
--   [ ] Display evidence clauses and category filters.
--   [ ] Add Chart.js category statistics.
--   [ ] Add analysis history.
--   [ ] Add report download.
--   [ ] Implement loading, validation and error states.
+-   [x] Build policy input page.
+-   [x] Build results page with findings first.
+-   [x] Display evidence clauses and category filters.
+-   [x] Add Chart.js category statistics.
+-   [x] Add analysis history.
+-   [x] Add report download.
+-   [x] Implement loading, validation and error states.
 
 **Completion condition:** A complete policy analysis works through the
 browser.

@@ -225,3 +225,27 @@ segments, 100 PDF pages, 5 MiB per PDF and 2 MiB per webpage. The URL reader
 accepts static public HTTP(S) pages on default ports, checks DNS answers on
 each hop, pins the connection address and follows at most three redirects.
 Paste policy text for JavaScript-only or unsupported pages. Scans need OCR.
+
+## Phase 5 React frontend
+
+Start FastAPI from the project root as described above. In a second
+PowerShell terminal at the root, run the following commands.
+
+```powershell
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run dev -- --host 127.0.0.1 --strictPort
+```
+
+Open [PrivacyGuard](http://127.0.0.1:5173/). Vite forwards /api requests
+to FastAPI on 127.0.0.1:8000. The browser never loads the model files.
+Run `npm.cmd --prefix frontend run build` to build the web assets. For
+local production preview, use `npm.cmd --prefix frontend run preview`
+with FastAPI running. A separate static deployment requires an equivalent
+/api proxy that strips the prefix.
+
+Select **Try sample policy** and **Analyze policy** to try the app.
+Expand findings to inspect evidence and use the category selector to
+filter clauses. Download JSON works without saving. Save to history is
+off by default and resets after each successful submission. History lets
+you reopen or delete saved records. URL analysis contacts the target site.
+BiLSTM comparison remains available via the FastAPI academic option.

@@ -260,3 +260,20 @@ The API pairs exact normalized text first, then matches remaining clauses
 one-to-one using character TF-IDF cosine similarity at 0.55. This initial
 cutoff was checked on a small known-edit fixture. Major rewrites, split
 paragraphs and merged paragraphs may appear as removals and additions.
+
+## Phase 7 Chrome extension
+
+With the FastAPI backend running on port 8000, open Chrome's Extensions
+page (chrome://extensions), enable Developer mode and choose **Load unpacked**.
+Select the extension folder in this repository. Open a website privacy policy,
+then click the PrivacyGuard extension and **Analyze this page**. You can
+highlight a passage first to send just that passage to the local backend.
+
+The popup shows the number of clauses and up to four review prompts. Enable
+**Save to local history** before analyzing to get a link to the full analysis.
+The link requires the React app on port 5173. Without saving, the popup
+displays the summary and leaves the analysis out of history.
+
+Chrome smoke tests passed on the Hugging Face privacy policy (112 clauses,
+2 prompts) and Canva privacy policy (372 clauses, 2 prompts). Both runs
+used the installed popup and local API with history saving off.

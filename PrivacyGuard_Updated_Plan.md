@@ -536,12 +536,12 @@ expected changes.
 
 ### Phase 7: Chrome extension (Week 12)
 
--   [ ] Build a Manifest V3 popup.
--   [ ] Add an "Analyse this page" action.
--   [ ] Extract accessible policy text or support selected/copied text.
--   [ ] Send content to the existing API.
--   [ ] Display a short risk summary and link to the full result.
--   [ ] Test on several real privacy policy pages.
+-   [x] Build a Manifest V3 popup.
+-   [x] Add an "Analyse this page" action.
+-   [x] Extract accessible policy text or support selected/copied text.
+-   [x] Send content to the existing API.
+-   [x] Display a short risk summary and link to the full result.
+-   [x] Test on several real privacy policy pages.
 
 **Completion condition:** The extension successfully uses the same
 backend as the web application.

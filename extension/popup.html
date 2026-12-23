@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PrivacyGuard</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <h1>PrivacyGuard</h1>
+  <p>Open a privacy policy. Highlight a passage to analyze just that selection.</p>
+  <label><input id="save" type="checkbox"> Save to local history</label>
+  <button id="analyze">Analyze this page</button>
+  <p id="status" role="status"></p>
+  <ul id="findings" hidden></ul>
+  <a id="full" target="_blank" rel="noopener" hidden>Open full analysis</a>
+</body>
+</html>

@@ -530,8 +530,21 @@ function App() {
   const [page, setPage] = useState("Analyzer"),
     [item, setItem] = useState(null);
   const dialog = useRef();
+  const [linkError, setLinkError] = useState("");
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.hash.slice(1)).get("analysis");
+    if (!id) return;
+    let active = true;
+    setPage("History");
+    api("/analyses/" + encodeURIComponent(id))
+      .then((analysis) => { if (active) setItem(analysis); })
+      .catch((error) => { if (active) setLinkError(error.message); });
+    return () => { active = false; };
+  }, []);
   const [draft, setDraft] = useState(0);
   function go(tab) {
+    setLinkError("");
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname);
     setPage(tab);
     setItem(null);
     window.scrollTo(0, 0);
@@ -573,6 +586,7 @@ function App() {
         </div>
       </header>
       <main>
+        {linkError && <p role="alert">{linkError}</p>}
         <div hidden={page !== "Analyzer" || !!item}>
           <Input key={draft} open={open} />
         </div>

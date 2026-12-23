@@ -182,3 +182,46 @@ from each family are refit and saved under models/phase32. Each local joblib
 bundle contains model, labels and thresholds. Only load trusted bundles.
 Use model.decision_function on a list of clauses and compare each margin
 with its stored threshold. These margins are not calibrated probabilities.
+
+## Phase 4 local API
+
+Install requirements in the project environment and keep the trusted Phase 3.2
+bundle at models/phase32/LR-hybrid-1.joblib. Run from the repository root.
+
+```powershell
+.venv\Scripts\python.exe -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Open [interactive API docs](http://127.0.0.1:8000/docs). This is a local
+single-user prototype without login. Keep it on loopback. Saved analysis
+text is readable in data/history.sqlite3 until deleted. Uploaded PDFs, URL
+strings and filenames are not stored in the history database.
+
+```powershell
+$body = @{text='We share your personal information with advertising partners for marketing purposes.'} | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/analyze/text' -ContentType application/json -Body $body
+```
+
+- POST /analyze/text takes JSON with a text field. POST /analyze/url takes a url
+  field. POST /analyze/pdf accepts a multipart file field named file.
+- Add ?save=true for history and ?academic=true for the original Phase 3
+  BiLSTM labels alongside the primary predictions. Only the logistic model's
+  margin thresholds drive counts and findings. BiLSTM needs models/bilstm.
+- GET /analyses lists saved summaries. GET or DELETE /analyses/{id} reads
+  or deletes one result. GET /analyses/{id}/report downloads its JSON.
+- POST /compare takes before and after fields containing saved IDs. It
+  compares triggered rule IDs and counts per category.
+- The first matching request loads each local model. Missing files return 503.
+  Restart after replacing models or editing backend/rules.json.
+
+The corpus contains presegmented text. The API approximates paragraphs using
+line breaks, HTML blocks or PDF text blocks and splits long passages at 160
+words. Newline formatting and rule phrasing can change findings. Missing
+disclosures are heuristic prompts. Their evidence may be empty or show only
+related passages. Review the original policy before drawing conclusions.
+
+Inputs require fixed-length requests. Limits are 150,000 characters, 1,500
+segments, 100 PDF pages, 5 MiB per PDF and 2 MiB per webpage. The URL reader
+accepts static public HTTP(S) pages on default ports, checks DNS answers on
+each hop, pins the connection address and follows at most three redirects.
+Paste policy text for JavaScript-only or unsupported pages. Scans need OCR.

@@ -1,10 +1,10 @@
 # PrivacyGuard: Updated Build Plan
 
-**AI-Based Privacy Policy Analysis and Risk Detection Using BiLSTM**
+**AI-Based Privacy Policy Analysis and Risk Detection with Logistic Regression and BiLSTM Comparison**
 
 **Project type:** Full-stack web application with a Chrome extension\
 **Suggested duration:** 14 weeks of part-time development\
-**Primary model:** BiLSTM\
+**Primary model:** Optimized TF-IDF + Logistic Regression (LR-hybrid-1)\
 **Dataset:** OPP-115, with a separate external-policy evaluation set
 
 ------------------------------------------------------------------------
@@ -13,7 +13,7 @@
 
 PrivacyGuard analyses privacy policies supplied as pasted text, PDF
 files, or website URLs. It segments the policy into clauses, classifies
-privacy practices using a trained multi-label BiLSTM model, and applies
+privacy practices using optimized multi-label Logistic Regression, and applies
 transparent rules to identify potentially concerning practices and
 missing disclosures.
 
@@ -25,7 +25,7 @@ compliance checker.
   Priority                            Features
   ----------------------------------- -----------------------------------
   Must have                           Text/PDF/URL input, clause
-                                      segmentation, BiLSTM
+                                      segmentation, TF-IDF
                                       classification, baseline comparison
                                       and evaluation, risk and
                                       missing-disclosure rules,
@@ -67,7 +67,7 @@ Policy extraction
 NLP preprocessing and clause segmentation
         |
         v
-Saved BiLSTM model + tokenizer + thresholds
+Saved TF-IDF + Logistic Regression + thresholds (optional BiLSTM comparison)
         |
         v
 Multi-label clause classification
@@ -104,7 +104,7 @@ not retrain the model for each request.
 
   NLP                                 NLTK and/or spaCy
 
-  Main model                          BiLSTM
+  Main model                          Optimized Logistic Regression
 
   Baseline models                     TF-IDF + Logistic Regression, RNN
                                       and LSTM
@@ -204,10 +204,9 @@ does not replace the labelled OPP-115 test set.
 1.  TF-IDF + One-vs-Rest Logistic Regression
 2.  Simple RNN
 3.  LSTM
-4.  BiLSTM (primary model)
+4.  BiLSTM (academic comparison)
 
-The BiLSTM is the main proposed model. The baselines establish whether
-its added complexity improves classification performance.
+The Phase 4 API uses optimized Logistic Regression. BiLSTM remains available for academic comparison.
 
 ### 5.2 Proposed BiLSTM architecture
 
@@ -497,15 +496,15 @@ BiLSTM artefacts can be loaded for inference.
 
 ### Phase 4: Backend and risk engine (Weeks 7--8)
 
--   [ ] Implement text, PDF and URL extraction.
--   [ ] Use the same clause segmentation approach as training.
--   [ ] Build model prediction services.
--   [ ] Implement configurable risk rules.
--   [ ] Attach evidence clauses to every finding.
--   [ ] Generate plain-language explanations from templates.
--   [ ] Create SQLite tables and database operations.
--   [ ] Implement API endpoints.
--   [ ] Add URL safety checks, request timeouts and upload limits.
+-   [x] Implement text, PDF and URL extraction.
+-   [x] Normalize whitespace in paragraph segments. Approximate the presegmented corpus with line breaks and a 160-word cap.
+-   [x] Build model prediction services.
+-   [x] Implement configurable risk rules.
+-   [x] Attach evidence clauses to every finding.
+-   [x] Generate plain-language explanations from templates.
+-   [x] Create SQLite tables and database operations.
+-   [x] Implement API endpoints.
+-   [x] Add URL safety checks, request timeouts and upload limits.
 
 **Completion condition:** All three input types return structured
 clauses, categories and evidence-backed findings, or a clear extraction

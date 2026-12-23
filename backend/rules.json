@@ -1,0 +1,28 @@
+[
+  {
+    "id":"sharing", "mode":"review", "severity":"medium",
+    "title":"Sharing with advertisers", "category":"Third Party Sharing/Collection",
+    "pattern":"\\b(share|sell|disclose|transfer)(s|d|ed|ing)?\\b.{0,140}\\b(advertisers?|advertising partners?|ad networks?)\\b",
+    "exclude":"\\b(not|never|no|without|neither)\\b|n['’]t\\b",
+    "explanation":"Review which information goes to advertising companies and what choices you have."
+  },
+  {
+    "id":"retention", "mode":"missing", "severity":"medium",
+    "title":"Retention period unclear", "category":"Data Retention",
+    "pattern":"\\b(retain\\w*|retention|keep|stor\\w*|delet\\w*)\\b.{0,120}\\b((\\d+|one|two|three|six|twelve|thirty|ninety)\\s*(hours?|days?|weeks?|months?|years?)|until (you|your|the account)|indefinitely)\\b",
+    "explanation":"A specific retention period or end point was not clearly found in the supplied text. Check how long your information is kept."
+  },
+  {
+    "id":"rights", "mode":"missing", "severity":"low",
+    "title":"Access or deletion instructions unclear", "category":"User Access/Edit/Deletion",
+    "pattern":"\\b(access|delet\\w*|eras\\w*|remov\\w*)\\b.{0,130}\\b(contact\\w*|request\\w*|e-?mail|settings|form|portal)\\b|\\b(contact\\w*|request\\w*|e-?mail|settings|form|portal)\\b.{0,130}\\b(access|delet\\w*|eras\\w*|remov\\w*)\\b",
+    "explanation":"Instructions for requesting access or deletion were not clearly found in the supplied text. Check account settings or the privacy contact page."
+  },
+  {
+    "id":"security", "mode":"review", "severity":"low",
+    "title":"General security statement", "category":"Data Security",
+    "pattern":"\\b(reasonable|appropriate|industry.standard)\\b.{0,50}\\b(measures|security|safeguards)\\b",
+    "exclude":"encrypt|authentication|access control|firewall|pseudonym",
+    "explanation":"This passage describes safeguards broadly. Look for specific protections elsewhere in the policy."
+  }
+]

@@ -1,4 +1,5 @@
 import Compare from "./Compare.jsx";
+import { deleteAnalysis, getAnalysis, listAnalyses, saveAnalysis } from "./history.js";
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -84,7 +85,6 @@ function Input({ open }) {
     [text, setText] = useState(""),
     [url, setUrl] = useState("");
   const [pdf, setPdf] = useState(null),
-    [save, setSave] = useState(false),
     [busy, setBusy] = useState(false);
   const [error, setError] = useState(""),
     [drag, setDrag] = useState(false);
@@ -124,10 +124,8 @@ function Input({ open }) {
     }
     setBusy(true);
     try {
-      const query = new URLSearchParams({ save: String(save) });
-      const result = await api("/analyze/" + mode + "?" + query, options);
-      setSave(false);
-      open(result);
+      const result = await api("/analyze/" + mode, options);
+      open(saveAnalysis(result));
     } catch (err) {
       setError(err.message);
     } finally {
@@ -258,15 +256,6 @@ function Input({ open }) {
             {error && <p role="alert">{error}</p>}
           </div>
           <div className="actions row">
-            <label className="switch">
-              <input
-                type="checkbox"
-                checked={save}
-                onChange={(e) => setSave(e.target.checked)}
-              />
-              <i />
-              Save to history
-            </label>
             <button className="primary" type="submit">
               {busy ? (
                 <>
@@ -285,9 +274,7 @@ function Input({ open }) {
       </form>
       <div className="privacy">
         <LockKeyhole />{" "}
-        {save
-          ? "This analysis will be saved on this device."
-          : "Analyzed locally. This policy won’t be added to history."}
+        Analyses are automatically saved in this browser.
       </div>
       <section className="benefits">
         {[
@@ -301,7 +288,7 @@ function Input({ open }) {
             "Potential risks",
             "Spot language worth a closer look.",
           ],
-          [BookOpenCheck, "Evidence", "Read the clauses behind each finding."],
+          [BookOpenCheck, "Evidence", "Read the policy sections behind each finding."],
         ].map(([Icon, title, copy]) => (
           <div key={title}>
             <Icon />
@@ -327,7 +314,7 @@ function Stats({ counts }) {
         ),
         datasets: [
           {
-            label: "Clauses",
+            label: "Policy sections",
             data: entries.map(([, n]) => n),
             backgroundColor: "#0d9983",
             borderRadius: 5,
@@ -354,7 +341,7 @@ function Stats({ counts }) {
   }, [counts]);
   return (
     <div className="chart">
-      <canvas ref={ref} aria-label="Clause counts per category" />
+      <canvas ref={ref} aria-label="Policy section counts per category" />
     </div>
   );
 }
@@ -378,14 +365,13 @@ function Results({ item, back }) {
         </button>
       </div>
       <p>
-        {item.website_name || (item.source === "url" ? "Website name unavailable" : sources[item.source])} · {fmt(item.created)} · {item.clauses.length}{" "}
-        clauses · {item.id ? "Saved" : "Unsaved"}
+        {item.website_name || (item.source === "url" ? "Website name unavailable" : sources[item.source])} · {fmt(item.created)} · Policy sections reviewed: {item.clauses.length} · {item.id ? "Saved" : "Unsaved"}
       </p>
       <div className="grid">
         <section className="card">
           <h2>
             <FileSearch />
-            Findings ({item.findings.length})
+            Points to check ({item.findings.length})
           </h2>
           {!item.findings.length && (
             <p>No configured review rules were triggered.</p>
@@ -401,12 +387,12 @@ function Results({ item, back }) {
               {f.evidence.length > 0 && (
                 <details>
                   <summary>
-                    View {f.kind === "missing" ? "related clauses" : "evidence"}{" "}
+                    View {f.kind === "missing" ? "related policy sections" : "evidence"}{" "}
                     ({f.evidence.length})
                   </summary>
                   {f.evidence.map((e) => (
                     <blockquote key={e.clause_id}>
-                      <strong>Clause {e.clause_id}</strong> {e.text}
+                      <strong>Section {e.clause_id}</strong> {e.text}
                     </blockquote>
                   ))}
                 </details>
@@ -421,14 +407,14 @@ function Results({ item, back }) {
             Category breakdown
           </h2>
           <Stats counts={item.category_counts} />
-          <small>One clause may have several categories.</small>
+          <small>One policy section may have several categories.</small>
         </section>
       </div>
       <section className="card">
         <div className="row">
           <h2>
             <ClipboardList />
-            Clauses ({clauses.length})
+            Policy sections ({clauses.length})
           </h2>
           <select
             aria-label="Filter by category"
@@ -448,7 +434,7 @@ function Results({ item, back }) {
         </div>
         {clauses.slice(0, limit).map((c) => (
           <article key={c.id}>
-            <small>Clause {c.id}</small>
+            <small>Section {c.id}</small>
             <p>{c.text}</p>
             {c.categories.map((k) => (
               <span className="tag" key={k}>
@@ -459,7 +445,7 @@ function Results({ item, back }) {
         ))}
         {clauses.length > limit && (
           <button className="link" onClick={() => setLimit(limit + 25)}>
-            Show more clauses
+            Show more policy sections
           </button>
         )}
       </section>
@@ -470,20 +456,23 @@ function Saved({ open, start }) {
   const [items, setItems] = useState(null),
     [error, setError] = useState("");
   useEffect(() => {
-    api("/analyses")
-      .then(setItems)
-      .catch((e) => setError(e.message));
+    try {
+      setItems(listAnalyses());
+    } catch {
+      setError("Could not read this browser’s history.");
+    }
   }, []);
-  async function action(item, remove) {
+  function action(item, remove) {
     if (remove && !confirm("Delete this saved analysis and its evidence?"))
       return;
     try {
       setError("");
-      const data = await api("/analyses/" + item.id, {
-        method: remove ? "DELETE" : "GET",
-      });
-      if (remove) setItems(items.filter((i) => i.id !== item.id));
-      else open(data);
+      if (remove) {
+        deleteAnalysis(item.id);
+        setItems(listAnalyses());
+      } else {
+        open(getAnalysis(item.id));
+      }
     } catch (err) {
       setError(err.message);
     }
@@ -497,15 +486,12 @@ function Saved({ open, start }) {
           <ArrowRight />
         </button>
       </div>
-      <p>Analyses saved on this device.</p>
+      <p>Analyses saved in this browser.</p>
       <section className="card">
         {error && <p role="alert">{error}</p>}
         {!items && !error && "Loading history…"}
         {items?.length === 0 && (
-          <p>
-            No saved analyses yet. Turn on “Save to history” when analyzing a
-            policy.
-          </p>
+          <p>No analyses yet. Analyze a policy to add it to history.</p>
         )}
         {items?.map((item) => (
           <article key={item.id} className="row history">
@@ -617,7 +603,7 @@ function App() {
           selectable text.
         </p>
         <p>
-          PrivacyGuard groups clauses into ten categories using logistic
+          PrivacyGuard groups policy sections into ten categories using logistic
           regression. Four rules check advertising disclosures, retention,
           access or deletion instructions, and security language.
         </p>
@@ -627,8 +613,9 @@ function App() {
         </p>
         <p>
           Processing runs on your local backend. URL analysis contacts the
-          website. Saving keeps the extracted text and findings in local history
-          until deleted.
+          website. This browser saves extracted text and findings until you delete
+          them or clear site data. Comparison sends both versions to the service
+          for processing.
         </p>
       </dialog>
     </>

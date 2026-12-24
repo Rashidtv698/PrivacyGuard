@@ -1,7 +1,7 @@
 # PrivacyGuard
 
-Phase 0 sets up the offline policy classification experiment. Application
-folders are placeholders for later phases.
+PrivacyGuard analyzes privacy policies and highlights data practices and
+points to check. [Try PrivacyGuard on Render](https://privacyguard-bm9a.onrender.com/).
 
 ## Windows setup
 
@@ -245,16 +245,17 @@ with FastAPI running. A separate static deployment requires an equivalent
 
 Select **Try sample policy** and **Analyze policy** to try the app.
 Expand findings to inspect evidence and use the category selector to
-filter clauses. Download JSON works without saving. Save to history is
-off by default and resets after each successful submission. History lets
-you reopen or delete saved records. URL analysis contacts the target site.
+filter clauses. The web app saves analyses in the current browser, where
+you can reopen, compare, download or delete them. Clearing site data
+removes browser history. URL analysis contacts the target site.
 BiLSTM comparison remains available via the FastAPI academic option.
 
 ## Phase 6 policy comparison
 
-Save both versions with **Save to history**, then open **Compare** and
+Analyze both versions, then open **Compare** and
 select the earlier and later analyses. The view shows clause changes
-side by side and counts new and cleared review prompts.
+side by side and counts new and cleared review prompts. The browser sends
+both selected versions to the API for comparison without saving them there.
 
 The API pairs exact normalized text first, then matches remaining clauses
 one-to-one using character TF-IDF cosine similarity at 0.55. This initial
@@ -282,3 +283,17 @@ used the installed popup and local API with history saving off.
 
 See the [external evaluation and verification report](reports/phase8.md)
 and the [demo guide with offline inputs](reports/demo.md).
+
+## Public web deployment
+
+The Dockerfile serves the production React build and the public FastAPI
+routes on one port. The public API accepts analyses without writing a
+history database. The local API still supports the Chrome extension on
+loopback.
+
+Confirm permission to host the trained classifier before uploading a
+container image. The classifier is intentionally outside Git. Once cleared,
+build an image from this workspace and push it to an authorized image
+registry. Use that image to create a Render Docker web service. The
+container uses Render's `PORT` environment variable. Verify that the root
+page opens and run a sample analysis at the Render URL.

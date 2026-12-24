@@ -41,6 +41,8 @@ const sources = {
   url: "Website URL",
   pdf: "PDF document",
 };
+const extensionDownload =
+  "https://github.com/Rashidtv698/PrivacyGuard/releases/download/extension-v0.8.0/PrivacyGuard-Chrome-0.8.0.zip";
 const sample = `We collect your name, email address and device information when you sign up for an account.
 
 We share your personal information with advertising partners for marketing purposes.
@@ -80,7 +82,7 @@ function download(item) {
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
-function Input({ open }) {
+function Input({ open, showExtension }) {
   const [mode, setMode] = useState("text"),
     [text, setText] = useState(""),
     [url, setUrl] = useState("");
@@ -147,6 +149,10 @@ function Input({ open }) {
             Check a privacy policy for potential risks, data practices,
             <br className="wide" /> and missing disclosures.
           </p>
+          <button className="link extension-install" onClick={showExtension}>
+            <Download />
+            Install Chrome extension
+          </button>
         </div>
         <img src={guard} alt="" />
       </div>
@@ -516,6 +522,7 @@ function App() {
   const [page, setPage] = useState("Analyzer"),
     [item, setItem] = useState(null);
   const dialog = useRef();
+  const extensionDialog = useRef();
   const [linkError, setLinkError] = useState("");
   useEffect(() => {
     const id = new URLSearchParams(window.location.hash.slice(1)).get("analysis");
@@ -574,7 +581,11 @@ function App() {
       <main>
         {linkError && <p role="alert">{linkError}</p>}
         <div hidden={page !== "Analyzer" || !!item}>
-          <Input key={draft} open={open} />
+          <Input
+            key={draft}
+            open={open}
+            showExtension={() => extensionDialog.current.showModal()}
+          />
         </div>
         {item ? (
           <Results item={item} back={() => go(page)} />
@@ -591,6 +602,22 @@ function App() {
         )}
         {page === "Compare" && <Compare api={api} formatDate={fmt} sources={sources} start={() => go("Analyzer")} />}
       </main>
+      <dialog ref={extensionDialog} aria-labelledby="extension-title">
+        <div className="row">
+          <h2 id="extension-title">Install the Chrome extension</h2>
+          <button aria-label="Close" onClick={() => extensionDialog.current.close()}>
+            <X />
+          </button>
+        </div>
+        <p><a href={extensionDownload}>Download PrivacyGuard for Chrome (ZIP)</a></p>
+        <ol className="extension-steps">
+          <li>Extract the ZIP to a folder you can keep.</li>
+          <li>Open <code>chrome://extensions</code> in Chrome and turn on <strong>Developer mode</strong>.</li>
+          <li>Click <strong>Load unpacked</strong> and choose the folder containing <code>manifest.json</code>.</li>
+          <li>Open a privacy policy, select PrivacyGuard from Chrome’s Extensions menu, and click <strong>Analyze this page</strong>.</li>
+        </ol>
+        <p>The extension uses the online PrivacyGuard service. You don’t need a local server.</p>
+      </dialog>
       <dialog ref={dialog}>
         <div className="row">
           <h2>How it works</h2>

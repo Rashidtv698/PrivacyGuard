@@ -534,6 +534,18 @@ dialog::backdrop {
   background: #0b233963;
   backdrop-filter: blur(3px);
 }
+.extension-install {
+  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+  text-align: left;
+}
+.extension-steps {
+  padding-inline-start: 1.4em;
+}
+.extension-steps li + li {
+  margin-top: 8px;
+}
 @media (max-width: 850px) {
   .intro img {
     width: 34%;

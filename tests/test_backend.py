@@ -126,3 +126,13 @@ def test_inferred_policy_name(client):
                          json={"text": "Example Co Privacy Policy\n" + TEXT}).json()
     assert result["website_name"] == "Example Co"
     assert client.get("/analyses").json()[0]["website_name"] == "Example Co"
+
+
+def test_oversized_url(client):
+    response = client.post("/analyze/url", json={"url": "https://example.org/" + "a" * 4096})
+    assert response.status_code == 422
+
+
+def test_oversized_request_body(client):
+    response = client.post("/analyze/text", json={"text": "x" * 1000001})
+    assert response.status_code == 413

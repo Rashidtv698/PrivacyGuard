@@ -8,11 +8,20 @@
 </head>
 <body>
   <h1>PrivacyGuard</h1>
-  <p>Open a privacy policy. Highlight a passage to analyze just that selection.</p>
+  <p class="hint">Open a privacy policy or select a passage to review.</p>
   <label><input id="save" type="checkbox"> Save to local history</label>
   <button id="analyze">Analyze this page</button>
   <p id="status" role="status"></p>
-  <ul id="findings" hidden></ul>
-  <a id="full" target="_blank" rel="noopener" hidden>Open full analysis</a>
+  <section id="report" aria-labelledby="report-title" hidden>
+    <h2 id="report-title">Policy review</h2>
+    <dl class="summary">
+      <div><dt>Clauses reviewed</dt><dd id="clause-count"></dd></div>
+      <div class="prompt-count"><dt>Review prompts</dt><dd id="finding-count"></dd></div>
+    </dl>
+    <ul id="findings" aria-label="Review prompts"></ul>
+    <p id="empty" class="hint" hidden>No review prompts were triggered in this text.</p>
+    <p id="report-note" class="hint"></p>
+    <a id="full" target="_blank" rel="noopener" hidden>Open full analysis <span aria-hidden="true">↗</span></a>
+  </section>
 </body>
 </html>

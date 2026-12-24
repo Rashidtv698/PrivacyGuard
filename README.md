@@ -277,3 +277,8 @@ displays the summary and leaves the analysis out of history.
 Chrome smoke tests passed on the Hugging Face privacy policy (112 clauses,
 2 prompts) and Canva privacy policy (372 clauses, 2 prompts). Both runs
 used the installed popup and local API with history saving off.
+
+## Phase 8 verification
+
+See the [external evaluation and verification report](reports/phase8.md)
+and the [demo guide with offline inputs](reports/demo.md).

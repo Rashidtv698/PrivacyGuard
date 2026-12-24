@@ -1,7 +1,47 @@
 const button = document.querySelector("#analyze");
 const status = document.querySelector("#status");
+const report = document.querySelector("#report");
 const findings = document.querySelector("#findings");
 const full = document.querySelector("#full");
+const numberFormat = new Intl.NumberFormat();
+const severityOrder = {high: 0, medium: 1, low: 2};
+
+function showReport(result) {
+  const clauseCount = result.clauses.length;
+  const findingCount = result.findings.length;
+  document.querySelector("#clause-count").textContent = numberFormat.format(clauseCount);
+  document.querySelector("#finding-count").textContent = numberFormat.format(findingCount);
+  document.querySelector("#empty").hidden = findingCount > 0;
+  document.querySelector("#report-note").textContent = result.id
+    ? "Saved to local history."
+    : "To open the full analysis, select Save to local history and run it again.";
+
+  const ordered = [...result.findings].sort((a, b) =>
+    (severityOrder[a.severity] ?? 3) - (severityOrder[b.severity] ?? 3)
+  );
+  findings.replaceChildren();
+  for (const finding of ordered) {
+    const item = document.createElement("li");
+    item.dataset.severity = finding.severity;
+    const badge = document.createElement("span");
+    badge.className = "severity";
+    badge.textContent = finding.severity + " priority";
+    const title = document.createElement("h3");
+    title.textContent = finding.title;
+    const explanation = document.createElement("p");
+    explanation.textContent = finding.explanation;
+    item.append(badge, title, explanation);
+    findings.append(item);
+  }
+  findings.hidden = findingCount === 0;
+  full.hidden = !result.id;
+  if (result.id) {
+    full.href = "http://127.0.0.1:5173/#analysis=" + encodeURIComponent(result.id);
+  }
+  report.hidden = false;
+  status.className = "visually-hidden";
+  status.textContent = `Review complete. ${clauseCount} clauses reviewed. Review prompts: ${findingCount}.`;
+}
 
 function readPolicy() {
   const selected = window.getSelection()?.toString().trim();
@@ -12,9 +52,8 @@ function readPolicy() {
 button.addEventListener("click", async () => {
   button.disabled = true;
   const save = document.querySelector("#save").checked;
-  findings.replaceChildren();
-  findings.hidden = true;
-  full.hidden = true;
+  report.hidden = true;
+  status.className = "";
   status.textContent = "Reading the active page…";
 
   try {
@@ -50,21 +89,9 @@ button.addEventListener("click", async () => {
     if (!response.ok) {
       throw new Error(typeof result.detail === "string" ? result.detail : "Analysis failed.");
     }
-    status.textContent = result.clauses.length + " clauses reviewed · " +
-      result.findings.length + " review prompts. Save to history to reopen the full analysis.";
-    for (const finding of result.findings.slice(0, 4)) {
-      const item = document.createElement("li");
-      item.textContent = finding.title + " (" + finding.severity + ")";
-      findings.append(item);
-    }
-    findings.hidden = result.findings.length === 0;
-    if (result.id) {
-      status.textContent = result.clauses.length + " clauses reviewed · " +
-        result.findings.length + " review prompts. Saved locally.";
-      full.href = "http://127.0.0.1:5173/#analysis=" + encodeURIComponent(result.id);
-      full.hidden = false;
-    }
+    showReport(result);
   } catch (error) {
+    status.className = "error";
     status.textContent = error.message;
   } finally {
     button.disabled = false;

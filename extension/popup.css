@@ -29,7 +29,7 @@ h3 { margin: 5px 0 3px; font-size: 14px; line-height: 1.35; }
 #findings li[data-severity="high"] { --accent: #b63d44; --badge-bg: #fce8e8; --badge-text: #82262f; }
 #findings li p { margin: 0; color: #465d6a; font-size: 12px; }
 .severity { display: inline-block; padding: 2px 7px; border-radius: 10px; background: var(--badge-bg); color: var(--badge-text); font-size: 11px; font-weight: 700; text-transform: capitalize; }
-#full { font-weight: 650; }
+#download { font-weight: 650; }
 #status:empty { margin: 0; }
 .error { color: #82262f; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

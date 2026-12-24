@@ -9,19 +9,18 @@
 <body>
   <h1>PrivacyGuard</h1>
   <p class="hint">Open a privacy policy or select a passage to review.</p>
-  <label><input id="save" type="checkbox"> Save to local history</label>
   <button id="analyze">Analyze this page</button>
+  <p class="hint">When you click Analyze, the selected passage or visible page text is sent to PrivacyGuard for analysis. <a href="https://privacyguard-bm9a.onrender.com/" target="_blank" rel="noopener noreferrer">Open PrivacyGuard</a></p>
   <p id="status" role="status"></p>
   <section id="report" aria-labelledby="report-title" hidden>
     <h2 id="report-title">Policy review</h2>
     <dl class="summary">
-      <div><dt>Clauses reviewed</dt><dd id="clause-count"></dd></div>
-      <div class="prompt-count"><dt>Review prompts</dt><dd id="finding-count"></dd></div>
+      <div><dt>Policy sections reviewed</dt><dd id="clause-count"></dd></div>
+      <div class="prompt-count"><dt>Points to check</dt><dd id="finding-count"></dd></div>
     </dl>
-    <ul id="findings" aria-label="Review prompts"></ul>
-    <p id="empty" class="hint" hidden>No review prompts were triggered in this text.</p>
-    <p id="report-note" class="hint"></p>
-    <a id="full" target="_blank" rel="noopener" hidden>Open full analysis <span aria-hidden="true">↗</span></a>
+    <ul id="findings" aria-label="Points to check"></ul>
+    <p id="empty" class="hint" hidden>No points to check were flagged in this text.</p>
+    <a id="download" download="privacyguard-analysis.json">Download full analysis (JSON)</a>
   </section>
 </body>
 </html>

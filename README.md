@@ -262,22 +262,27 @@ one-to-one using character TF-IDF cosine similarity at 0.55. This initial
 cutoff was checked on a small known-edit fixture. Major rewrites, split
 paragraphs and merged paragraphs may appear as removals and additions.
 
-## Phase 7 Chrome extension
+## Chrome extension
 
-With the FastAPI backend running on port 8000, open Chrome's Extensions
-page (chrome://extensions), enable Developer mode and choose **Load unpacked**.
-Select the extension folder in this repository. Open a website privacy policy,
-then click the PrivacyGuard extension and **Analyze this page**. You can
-highlight a passage first to send just that passage to the local backend.
+[Download PrivacyGuard for Chrome (ZIP)](https://github.com/Rashidtv698/PrivacyGuard/releases/download/extension-v0.8.0/PrivacyGuard-Chrome-0.8.0.zip)
 
-The popup shows the number of clauses and up to four review prompts. Enable
-**Save to local history** before analyzing to get a link to the full analysis.
-The link requires the React app on port 5173. Without saving, the popup
-displays the summary and leaves the analysis out of history.
+1. Download and unzip the extension.
+2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
+3. Click **Load unpacked** and select the extracted folder containing
+   `manifest.json`. Keep that folder on your computer while using the extension.
+4. Open a privacy policy, choose **PrivacyGuard** from Chrome’s Extensions
+   menu, and click **Analyze this page**. Highlight a passage first to
+   review just that text.
 
-Chrome smoke tests passed on the Hugging Face privacy policy (112 clauses,
-2 prompts) and Canva privacy policy (372 clauses, 2 prompts). Both runs
-used the installed popup and local API with history saving off.
+The extension uses the live service and needs an internet connection.
+To update it, download and extract the new release into the same folder,
+then click **Reload** on PrivacyGuard’s card in `chrome://extensions`.
+
+The extension sends the selected text or visible page content to the
+PrivacyGuard API on Render only when you click **Analyze this page**. When
+the service has been idle, the first request may take a minute. Use
+**Download full analysis (JSON)** to keep a copy of the report. See the
+[extension privacy policy](PRIVACY.md).
 
 ## Phase 8 verification
 
@@ -288,8 +293,7 @@ and the [demo guide with offline inputs](reports/demo.md).
 
 The Dockerfile serves the production React build and the public FastAPI
 routes on one port. The public API accepts analyses without writing a
-history database. The local API still supports the Chrome extension on
-loopback.
+history database. The Chrome extension uses the public API.
 
 Confirm permission to host the trained classifier before uploading a
 container image. The classifier is intentionally outside Git. Once cleared,

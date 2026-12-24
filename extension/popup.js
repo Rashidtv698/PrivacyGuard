@@ -2,7 +2,8 @@ const button = document.querySelector("#analyze");
 const status = document.querySelector("#status");
 const report = document.querySelector("#report");
 const findings = document.querySelector("#findings");
-const full = document.querySelector("#full");
+const download = document.querySelector("#download");
+const endpoint = "https://privacyguard-bm9a.onrender.com/api/analyze/text";
 const numberFormat = new Intl.NumberFormat();
 const severityOrder = {high: 0, medium: 1, low: 2};
 
@@ -12,9 +13,6 @@ function showReport(result) {
   document.querySelector("#clause-count").textContent = numberFormat.format(clauseCount);
   document.querySelector("#finding-count").textContent = numberFormat.format(findingCount);
   document.querySelector("#empty").hidden = findingCount > 0;
-  document.querySelector("#report-note").textContent = result.id
-    ? "Saved to local history."
-    : "To open the full analysis, select Save to local history and run it again.";
 
   const ordered = [...result.findings].sort((a, b) =>
     (severityOrder[a.severity] ?? 3) - (severityOrder[b.severity] ?? 3)
@@ -34,13 +32,13 @@ function showReport(result) {
     findings.append(item);
   }
   findings.hidden = findingCount === 0;
-  full.hidden = !result.id;
-  if (result.id) {
-    full.href = "http://127.0.0.1:5173/#analysis=" + encodeURIComponent(result.id);
-  }
+  if (download.hasAttribute("href")) URL.revokeObjectURL(download.href);
+  download.href = URL.createObjectURL(
+    new Blob([JSON.stringify(result, null, 2)], {type: "application/json"}),
+  );
   report.hidden = false;
   status.className = "visually-hidden";
-  status.textContent = `Review complete. ${clauseCount} clauses reviewed. Review prompts: ${findingCount}.`;
+  status.textContent = `Review complete. Policy sections reviewed: ${clauseCount}. Points to check: ${findingCount}.`;
 }
 
 function readPolicy() {
@@ -51,7 +49,6 @@ function readPolicy() {
 
 button.addEventListener("click", async () => {
   button.disabled = true;
-  const save = document.querySelector("#save").checked;
   report.hidden = true;
   status.className = "";
   status.textContent = "Reading the active page…";
@@ -69,25 +66,26 @@ button.addEventListener("click", async () => {
       throw new Error("Highlight a policy passage between 40 and 150,000 characters.");
     }
 
-    status.textContent = "Analyzing with the local backend…";
-    const query = new URLSearchParams({
-      save: String(save),
-      website_name: new URL(tab.url).hostname.replace(/^www\./, "").slice(0, 120),
-    });
+    status.textContent = "Analyzing… The online service may take a minute to wake up.";
     let response;
     try {
-      response = await fetch("http://127.0.0.1:8000/analyze/text?" + query, {
+      response = await fetch(endpoint, {
         method: "POST",
         headers: {"Content-Type": "application/json"},
         body: JSON.stringify({text}),
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.timeout(90000),
       });
     } catch {
-      throw new Error("The local API did not respond. Check that PrivacyGuard is running.");
+      throw new Error("PrivacyGuard’s online service did not respond. Try again in a moment.");
     }
-    const result = await response.json();
+    const result = await response.json().catch(() => null);
     if (!response.ok) {
-      throw new Error(typeof result.detail === "string" ? result.detail : "Analysis failed.");
+      throw new Error(typeof result?.detail === "string"
+        ? result.detail
+        : "PrivacyGuard could not complete the analysis. Try again.");
+    }
+    if (!result || !Array.isArray(result.clauses) || !Array.isArray(result.findings)) {
+      throw new Error("PrivacyGuard returned an unexpected response. Try again.");
     }
     showReport(result);
   } catch (error) {
